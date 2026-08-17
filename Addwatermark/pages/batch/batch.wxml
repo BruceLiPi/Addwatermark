@@ -1,0 +1,70 @@
+<view class="page">
+  <view class="tabs">
+    <view class="tab {{mode === 'doc' ? 'on' : ''}}" bindtap="setMode" data-mode="doc">证件防盗</view>
+    <view class="tab {{mode === 'work' ? 'on' : ''}}" bindtap="setMode" data-mode="work">工作照片</view>
+  </view>
+
+  <view class="card">
+    <view class="title">已选照片（{{srcList.length}}/20）</view>
+    <view class="thumbs">
+      <view class="thumb" wx:for="{{srcList}}" wx:key="*this">
+        <image src="{{item}}" mode="aspectFill" />
+        <view class="del" catchtap="removeImg" data-index="{{index}}">×</view>
+      </view>
+      <view class="thumb add" bindtap="chooseImages" wx:if="{{srcList.length < 20}}">＋</view>
+    </view>
+  </view>
+
+  <!-- 证件防盗模式参数 -->
+  <view class="card" wx:if="{{mode === 'doc'}}">
+    <view class="title">防盗参数</view>
+    <view class="row">
+      <view class="label">预设语</view>
+      <picker mode="selector" range="{{presets}}" value="{{presetIndex}}" bindchange="onPreset">
+        <view class="val pick">{{presets[presetIndex]}} ›</view>
+      </picker>
+    </view>
+    <view class="row" style="display:block">
+      <view class="label" style="margin-bottom:10rpx">自定义</view>
+      <input class="val" value="{{text}}" placeholder="输入防盗语" bindinput="onText" />
+    </view>
+    <view class="slider-row">
+      <text class="label">不透明度</text>
+      <slider min="5" max="80" value="{{opacity}}" show-value bindchange="onOpacity" />
+    </view>
+    <view class="slider-row">
+      <text class="label">倾斜角度</text>
+      <slider min="-60" max="0" value="{{angle}}" show-value bindchange="onAngle" />
+    </view>
+  </view>
+
+  <!-- 工作照片模式参数 -->
+  <view class="card" wx:if="{{mode === 'work'}}">
+    <view class="title">信息卡内容（每张自动读日期/地点）</view>
+    <block wx:for="{{fields}}" wx:key="key">
+      <view class="row" wx:if="{{item.type !== 'weather'}}">
+        <view class="label">{{item.label}}</view>
+        <input class="val" value="{{item.value}}" placeholder="可留空" data-key="{{item.key}}" bindinput="onInput" />
+      </view>
+      <view class="row" wx:if="{{item.type === 'weather'}}">
+        <view class="label">{{item.label}}</view>
+        <picker mode="selector" range="{{weatherOptions}}" value="{{weatherIndex}}" bindchange="onWeather">
+          <view class="val pick">{{item.value || '选择天气'}} ›</view>
+        </picker>
+      </view>
+    </block>
+  </view>
+
+  <view class="card" wx:if="{{processing}}">
+    <view class="title">处理中 {{progress.done}}/{{progress.total}}</view>
+    <progress percent="{{progress.done / progress.total * 100}}" stroke-width="8" activeColor="#2b6cb0" />
+  </view>
+
+  <view class="actions">
+    <button class="btn" loading="{{processing}}" disabled="{{processing}}" bindtap="process">
+      {{processing ? '处理中…' : '开始处理并保存'}}
+    </button>
+  </view>
+
+  <canvas type="2d" id="batchCanvas" class="hidden-canvas"></canvas>
+</view>

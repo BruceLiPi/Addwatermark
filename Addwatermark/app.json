@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/work/work",
+    "pages/doc/doc",
+    "pages/batch/batch",
+    "pages/stitch/stitch",
+    "pages/mine/mine"
+  ],
+  "window": {
+    "navigationBarTitleText": "照片水印",
+    "navigationBarBackgroundColor": "#2b6cb0",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6f8"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

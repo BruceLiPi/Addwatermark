@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="tabs">
+    <view class="tab {{mode === 'grid' ? 'on' : ''}}" bindtap="setMode" data-mode="grid">网格</view>
+    <view class="tab {{mode === 'h' ? 'on' : ''}}" bindtap="setMode" data-mode="h">横排</view>
+    <view class="tab {{mode === 'v' ? 'on' : ''}}" bindtap="setMode" data-mode="v">竖排</view>
+  </view>
+
+  <view class="card">
+    <view class="title">已选照片（{{srcList.length}}/9，至少 2 张）</view>
+    <view class="thumbs">
+      <view class="thumb" wx:for="{{srcList}}" wx:key="*this">
+        <image src="{{item}}" mode="aspectFill" />
+        <view class="del" catchtap="removeImg" data-index="{{index}}">×</view>
+      </view>
+      <view class="thumb add" bindtap="chooseImages" wx:if="{{srcList.length < 9}}">＋</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <view class="label">背景色</view>
+      <view class="colors">
+        <view wx:for="{{bgs}}" wx:key="*this" class="color-dot {{bg === item ? 'on' : ''}}"
+              style="background:{{item}}" data-bg="{{item}}" bindtap="onBg"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">预览</view>
+    <canvas type="2d" id="stitchCanvas" class="preview"></canvas>
+    <view wx:if="{{srcList.length < 2}}" class="muted">至少选择 2 张照片后显示预览</view>
+  </view>
+
+  <view class="actions" wx:if="{{srcList.length >= 2}}">
+    <button class="btn" bindtap="save">保存拼接结果</button>
+  </view>
+</view>

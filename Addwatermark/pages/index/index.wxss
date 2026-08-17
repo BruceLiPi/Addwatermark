@@ -1,0 +1,57 @@
+.page {
+  padding-bottom: 40rpx;
+}
+
+.hero {
+  background: linear-gradient(135deg, #2b6cb0, #4299e1);
+  color: #fff;
+  padding: 50rpx 40rpx 60rpx;
+}
+
+.hero-title {
+  font-size: 48rpx;
+  font-weight: 700;
+}
+
+.hero-sub {
+  margin-top: 12rpx;
+  opacity: 0.85;
+  font-size: 26rpx;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+  margin: -30rpx 20rpx 20rpx;
+}
+
+.cell {
+  width: 100%;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 36rpx 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.cell-emoji {
+  font-size: 56rpx;
+}
+
+.cell-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-top: 10rpx;
+}
+
+.cell-desc {
+  font-size: 22rpx;
+  color: #718096;
+  margin-top: 6rpx;
+}
+
+.tip {
+  text-align: center;
+  margin: 20rpx;
+  line-height: 1.6;
+}

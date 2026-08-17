@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="card">
+    <view class="title">我的模板</view>
+    <view wx:if="{{templates.length === 0}}" class="muted">还没有保存的模板。在工作照片页填好信息卡后，点“保存为我的模板”即可。</view>
+    <view wx:for="{{templates}}" wx:key="name" class="tpl">
+      <view class="tpl-info">
+        <view class="tpl-name">{{item.name}}</view>
+        <view class="muted">{{item.fields.length}} 个字段</view>
+      </view>
+      <view class="tpl-ops">
+        <view class="op" bindtap="useTemplate" data-index="{{index}}">使用</view>
+        <view class="op danger" bindtap="delTemplate" data-index="{{index}}">删除</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row" bindtap="clearAll">
+      <view>清空我的模板</view>
+      <view class="muted">›</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">隐私说明</view>
+    <view class="muted" style="line-height:1.7">
+      本小程序所有图像处理均在你的手机本地完成，照片不会上传到任何服务器。拍摄日期与时间从照片自带信息（EXIF）读取，地点读取照片中的 GPS 经纬度，均不上传。
+    </view>
+  </view>
+</view>
