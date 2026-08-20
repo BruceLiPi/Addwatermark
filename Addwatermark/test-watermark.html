@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>水印预览测试</title>
+  <style>
+    body { font-family: sans-serif; background: #f5f6f8; margin: 20px; }
+    canvas { display: block; margin: 0 auto; max-width: 100%; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+    .controls { text-align: center; margin: 16px 0; }
+    button { margin: 0 6px; padding: 6px 14px; border-radius: 4px; border: 0; background: #2b6cb0; color: #fff; }
+    .info { text-align: center; color: #718096; font-size: 14px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <button onclick="setStyle('engineering-blue')">工程蓝</button>
+    <button onclick="setStyle('engineering-dark')">商务黑</button>
+    <button onclick="setStyle('engineering-light')">简约白</button>
+    <button onclick="setStyle('engineering-red')">中国红</button>
+    <button onclick="setStyle('engineering-minimal')">极简</button>
+  </div>
+  <canvas id="c" width="800" height="1067"></canvas>
+  <div class="info">当前样式：<span id="styleName">工程蓝</span></div>
+
+  <script>
+    // 把 watermark.js 的逻辑简化移植到浏览器环境
+    const CARD_STYLES = {
+      'engineering-blue': { name: '工程蓝', bg: ['#3b82f6', '#1d4ed8'], secondaryBg: 'rgba(255,255,255,0.18)', titleColor: '#ffffff', textColor: '#ffffff', labelColor: 'rgba(255,255,255,0.85)', accentColor: '#f59e0b', logoBg: '#ffffff', logoColor: '#1d4ed8', radius: 10 },
+      'engineering-dark': { name: '商务黑', bg: ['rgba(30,41,59,0.82)', 'rgba(15,23,42,0.92)'], secondaryBg: 'rgba(255,255,255,0.10)', titleColor: '#ffffff', textColor: '#e2e8f0', labelColor: 'rgba(226,232,240,0.80)', accentColor: '#38bdf8', logoBg: '#38bdf8', logoColor: '#0f172a', radius: 10 },
+      'engineering-light': { name: '简约白', bg: ['rgba(255,255,255,0.90)', 'rgba(248,250,252,0.95)'], secondaryBg: 'rgba(241,245,249,0.95)', titleColor: '#1e293b', textColor: '#334155', labelColor: '#64748b', accentColor: '#2563eb', logoBg: '#2563eb', logoColor: '#ffffff', radius: 10 },
+      'engineering-red': { name: '中国红', bg: ['#ef4444', '#b91c1c'], secondaryBg: 'rgba(255,255,255,0.18)', titleColor: '#ffffff', textColor: '#ffffff', labelColor: 'rgba(255,255,255,0.85)', accentColor: '#fbbf24', logoBg: '#ffffff', logoColor: '#b91c1c', radius: 10 },
+      'engineering-minimal': { name: '极简', bg: null, secondaryBg: null, titleColor: '#ffffff', textColor: '#ffffff', labelColor: 'rgba(255,255,255,0.85)', accentColor: '#fbbf24', logoBg: 'rgba(255,255,255,0.90)', logoColor: '#1e293b', radius: 0 }
+    };
+
+    function roundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function drawTemplateCard(ctx, options, cw, ch) {
+      const { fields = [], title = '记录', x = 0.5, y = 1.0, scale = 1, opacity = 0.9, style = 'engineering-blue', logoText } = options;
+      const valid = fields.filter(f => f.value && String(f.value).trim() !== '');
+      if (valid.length === 0) return;
+      const styleDef = CARD_STYLES[style];
+
+      const baseW = cw * 0.92;
+      const pad = baseW * 0.04;
+      const titleFont = Math.max(18, baseW * 0.055);
+      const textFont = Math.max(13, baseW * 0.038);
+      const lineH = textFont * 1.55;
+      const logoSize = titleFont + textFont + pad;
+      const innerW = baseW - pad * 2;
+
+      ctx.save();
+      ctx.font = `bold ${titleFont}px sans-serif`;
+      const titleW = ctx.measureText(title).width;
+      ctx.font = `${textFont}px sans-serif`;
+      let maxRowW = 0;
+      for (const f of valid) {
+        const w = ctx.measureText(`${f.label}：${f.value}`).width;
+        if (w > maxRowW) maxRowW = w;
+      }
+      ctx.restore();
+
+      const rightW = Math.max(innerW - logoSize, Math.max(titleW, maxRowW) + pad);
+      const cardW = rightW + logoSize + pad * 2;
+      const rightTitleH = titleFont * 1.5;
+      const rowsH = valid.length * lineH;
+      const rightH = Math.max(logoSize, rightTitleH + rowsH + pad);
+      const cardH = rightH + pad * 2;
+
+      const drawW = cardW * scale;
+      const drawH = cardH * scale;
+      const drawX = cw * x - drawW / 2;
+      const drawY = ch * y - drawH;
+
+      ctx.save();
+      ctx.globalAlpha = opacity;
+
+      if (styleDef.bg) {
+        if (styleDef.bg.length >= 2 && !styleDef.bg[0].startsWith('rgba')) {
+          const grd = ctx.createLinearGradient(drawX, drawY, drawX + drawW, drawY + drawH);
+          grd.addColorStop(0, styleDef.bg[0]);
+          grd.addColorStop(1, styleDef.bg[1]);
+          ctx.fillStyle = grd;
+        } else {
+          ctx.fillStyle = styleDef.bg[0];
+        }
+        roundRect(ctx, drawX, drawY, drawW, drawH, styleDef.radius * scale);
+        ctx.fill();
+      }
+
+      const logoX = drawX + pad * scale;
+      const logoY = drawY + (cardH * scale - logoSize * scale) / 2;
+      const logoS = logoSize * scale;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(logoX + logoS / 2, logoY + logoS / 2, logoS / 2, 0, Math.PI * 2);
+      ctx.fillStyle = styleDef.logoBg;
+      ctx.fill();
+      ctx.fillStyle = styleDef.logoColor;
+      ctx.font = `bold ${logoS * 0.45}px sans-serif`;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      const lt = logoText || (title ? title.charAt(0) : '工');
+      ctx.fillText(lt, logoX + logoS / 2, logoY + logoS / 2);
+      ctx.restore();
+
+      const rightX = logoX + logoS + pad * scale;
+      const rightY = drawY + pad * scale;
+
+      ctx.fillStyle = styleDef.titleColor;
+      ctx.font = `bold ${titleFont * scale}px sans-serif`;
+      ctx.textBaseline = 'top';
+      ctx.textAlign = 'left';
+      ctx.fillText(title, rightX, rightY);
+
+      let rowY = rightY + rightTitleH * scale;
+      ctx.font = `${textFont * scale}px sans-serif`;
+      for (const f of valid) {
+        const labelW = ctx.measureText(`${f.label}：`).width;
+        ctx.fillStyle = styleDef.labelColor;
+        ctx.fillText(`${f.label}：`, rightX, rowY);
+        ctx.fillStyle = styleDef.textColor;
+        ctx.fillText(String(f.value), rightX + labelW, rowY);
+        rowY += lineH * scale;
+      }
+
+      if (styleDef.accentColor) {
+        ctx.fillStyle = styleDef.accentColor;
+        ctx.fillRect(drawX, drawY + drawH - 4 * scale, drawW, 4 * scale);
+      }
+      ctx.restore();
+    }
+
+    const c = document.getElementById('c');
+    const ctx = c.getContext('2d');
+    let currentStyle = 'engineering-blue';
+
+    function render() {
+      // 绘制浅灰背景模拟照片
+      ctx.fillStyle = '#a0aec0';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#718096';
+      ctx.font = '40px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('照片预览区域', c.width / 2, c.height / 2);
+
+      drawTemplateCard(ctx, {
+        fields: [
+          { label: '施工区域', value: '汪秦区间' },
+          { label: '拍摄时间', value: '2026.08.19 19:44:01' }
+        ],
+        title: '武汉地铁12号线（武昌段）三标',
+        style: currentStyle,
+        opacity: 0.95,
+        scale: 1,
+        logoText: '中'
+      }, c.width, c.height);
+    }
+
+    function setStyle(s) {
+      currentStyle = s;
+      document.getElementById('styleName').textContent = CARD_STYLES[s].name;
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>

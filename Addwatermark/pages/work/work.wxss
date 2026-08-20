@@ -26,6 +26,12 @@
   background: #000;
 }
 
+.canvas-tip {
+  text-align: center;
+  font-size: 22rpx;
+  margin-top: 12rpx;
+}
+
 .val {
   flex: 1;
   text-align: right;
@@ -66,6 +72,102 @@
   margin: 2rpx 0 10rpx;
 }
 
+/* 样式选择 */
+.style-list {
+  white-space: nowrap;
+  margin-top: 10rpx;
+}
+
+.style-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 120rpx;
+  padding: 18rpx 20rpx;
+  margin-right: 16rpx;
+  border-radius: 12rpx;
+  background: #f7fafc;
+  border: 2rpx solid transparent;
+}
+
+.style-item.active {
+  border-color: #2b6cb0;
+  background: #ebf8ff;
+}
+
+.style-dot {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  margin-bottom: 8rpx;
+}
+
+.dot-engineering-blue {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.dot-engineering-dark {
+  background: linear-gradient(135deg, #334155, #0f172a);
+}
+
+.dot-engineering-light {
+  background: linear-gradient(135deg, #ffffff, #e2e8f0);
+  border: 1rpx solid #cbd5e0;
+}
+
+.dot-engineering-red {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+}
+
+.dot-engineering-minimal {
+  background: #1e293b;
+}
+
+.style-name {
+  font-size: 24rpx;
+  color: #4a5568;
+}
+
+/* 滑块 */
+.slider-row {
+  display: flex;
+  align-items: center;
+  margin: 10rpx 0;
+}
+
+.slider-label {
+  width: 90rpx;
+  font-size: 26rpx;
+  color: #4a5568;
+  flex-shrink: 0;
+}
+
+.slider {
+  flex: 1;
+  margin: 0 16rpx;
+}
+
+.slider-val {
+  width: 80rpx;
+  text-align: right;
+  font-size: 26rpx;
+  color: #2b6cb0;
+  font-weight: 600;
+}
+
+.reset-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10rpx;
+}
+
+.btn-text {
+  font-size: 26rpx;
+  color: #2b6cb0;
+  padding: 10rpx 0;
+}
+
 .actions {
   display: flex;
   gap: 20rpx;
@@ -75,4 +177,89 @@
 .half {
   flex: 1;
   margin: 0;
+}
+
+/* 模板选择 */
+.empty-tip {
+  font-size: 24rpx;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.tpl-list {
+  white-space: nowrap;
+  margin-top: 10rpx;
+}
+
+.tpl-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 180rpx;
+  padding: 18rpx 24rpx;
+  margin-right: 16rpx;
+  border-radius: 12rpx;
+  background: #f7fafc;
+  border: 2rpx solid transparent;
+}
+
+.tpl-item.active {
+  border-color: var(--primary);
+  background: #ebf8ff;
+}
+
+.tpl-name {
+  font-size: 26rpx;
+  color: #2d3748;
+  max-width: 220rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tpl-sub {
+  font-size: 20rpx;
+  color: var(--muted);
+  margin-top: 6rpx;
+}
+
+/* 自定义栏 + 按钮 */
+.custom-add {
+  justify-content: flex-start;
+}
+
+.custom-add .label {
+  min-width: auto;
+  margin-right: 16rpx;
+}
+
+.add-btn {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+/* 拍照日期模式选择 */
+.date-input {
+  margin-right: 12rpx;
+}
+
+.date-pick {
+  flex-shrink: 0;
+}
+
+.pick.small {
+  font-size: 22rpx;
+  max-width: 200rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

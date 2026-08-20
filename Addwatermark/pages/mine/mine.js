@@ -1,4 +1,5 @@
 const app = getApp();
+const wm = require('../../utils/watermark.js');
 
 Page({
   data: {
@@ -10,7 +11,12 @@ Page({
   },
 
   refresh() {
-    const list = wx.getStorageSync('userTemplates') || [];
+    const list = (wx.getStorageSync('userTemplates') || []).map((tpl) => {
+      const styleName = tpl.cardState && tpl.cardState.currentStyle
+        ? (wm.CARD_STYLES[tpl.cardState.currentStyle] || {}).name || tpl.cardState.currentStyle
+        : '工程蓝';
+      return { ...tpl, _styleName: styleName };
+    });
     this.setData({ templates: list });
     app.globalData.userTemplates = list;
   },
@@ -18,7 +24,11 @@ Page({
   useTemplate(e) {
     const idx = e.currentTarget.dataset.index;
     const tpl = this.data.templates[idx];
-    app.globalData.pendingTemplate = { name: tpl.name, fields: tpl.fields.map((f) => ({ ...f })) };
+    app.globalData.pendingTemplate = {
+      name: tpl.name,
+      fields: tpl.fields.map((f) => ({ ...f })),
+      cardState: tpl.cardState || {}
+    };
     wx.navigateTo({ url: '/pages/work/work' });
   },
 

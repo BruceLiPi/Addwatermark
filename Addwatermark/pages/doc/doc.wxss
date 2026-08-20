@@ -73,3 +73,42 @@
   flex: 1;
   margin: 0;
 }
+
+/* 排列密度 / 位置自定义 */
+.density-block {
+  border-top: 1rpx solid #edf2f7;
+  margin-top: 6rpx;
+  padding-top: 6rpx;
+}
+
+.custom-add-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 18rpx 0;
+  border-top: 1rpx solid #edf2f7;
+}
+
+.custom-add-row .label {
+  min-width: auto;
+  margin-right: 16rpx;
+}
+
+.add-btn {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.small-tip {
+  font-size: 22rpx;
+  color: var(--muted);
+  margin: 4rpx 0 10rpx;
+}

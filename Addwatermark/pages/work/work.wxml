@@ -4,18 +4,74 @@
       <view class="ph-icon">＋</view>
       <view>点击选择照片</view>
     </view>
-    <canvas wx:else type="2d" id="editCanvas" class="preview"></canvas>
+    <canvas
+      wx:else
+      type="2d"
+      id="editCanvas"
+      class="preview"
+      catchtouchstart="onTouchStart"
+      catchtouchmove="onTouchMove"
+      catchtouchend="onTouchEnd"
+      catchtouchcancel="onTouchEnd"
+    ></canvas>
+    <view wx:if="{{src}}" class="canvas-tip muted">单指拖动 · 双指缩放 · 滑块微调</view>
+  </view>
+
+  <!-- 选择已添加的模板（仅未选图时显示） -->
+  <view class="card" wx:if="{{!src}}">
+    <view class="title">选择已添加的模板</view>
+    <view wx:if="{{templates.length === 0}}" class="empty-tip">暂无模板，添加水印后可「保存为我的模板」再次使用</view>
+    <scroll-view wx:else scroll-x enhanced show-scrollbar="false" class="tpl-list">
+      <view
+        wx:for="{{templates}}"
+        wx:key="index"
+        class="tpl-item {{selectedTpl === index ? 'active' : ''}}"
+        data-index="{{index}}"
+        bindtap="onSelectTemplate"
+      >
+        <view class="tpl-name">{{item.name}}</view>
+        <view class="tpl-sub">{{item.fields.length}} 项字段</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="card" wx:if="{{src}}">
+    <view class="title">信息卡样式</view>
+    <scroll-view class="style-list" scroll-x enhanced show-scrollbar="false">
+      <view
+        wx:for="{{cardStyles}}"
+        wx:key="key"
+        class="style-item {{currentStyle === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onStyleChange"
+      >
+        <view class="style-dot dot-{{item.key}}"></view>
+        <view class="style-name">{{item.name}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="card" wx:if="{{src}}">
+    <view class="title">信息卡位置与效果</view>
+    <view class="slider-row">
+      <view class="slider-label">透明度</view>
+      <slider class="slider" min="10" max="100" value="{{cardOpacity}}" block-size="16" activeColor="#2b6cb0" bindchange="onOpacityChange" bindchanging="onOpacityChange" />
+      <view class="slider-val">{{cardOpacity}}%</view>
+    </view>
+    <view class="slider-row">
+      <view class="slider-label">大小</view>
+      <slider class="slider" min="50" max="200" value="{{cardScale}}" block-size="16" activeColor="#2b6cb0" bindchange="onScaleChange" bindchanging="onScaleChange" />
+      <view class="slider-val">{{cardScale}}%</view>
+    </view>
+    <view class="reset-row">
+      <view class="btn-text" bindtap="resetCard">重置位置与大小</view>
+    </view>
   </view>
 
   <view class="card" wx:if="{{src}}">
     <view class="title">信息卡内容（日期/地点已自动读取）</view>
     <view class="field-hint">滑动开关可控制该内容是否显示在水印信息卡中</view>
     <block wx:for="{{fields}}" wx:key="key">
-      <view class="row" wx:if="{{item.type !== 'weather'}}">
-        <switch class="sw" checked="{{item.enabled}}" color="#2b6cb0" data-key="{{item.key}}" bindchange="onToggle" />
-        <view class="label">{{item.label}}</view>
-        <input class="val" value="{{item.value}}" placeholder="点击输入" data-key="{{item.key}}" bindinput="onInput" />
-      </view>
       <view class="row" wx:if="{{item.type === 'weather'}}">
         <switch class="sw" checked="{{item.enabled}}" color="#2b6cb0" data-key="{{item.key}}" bindchange="onToggle" />
         <view class="label">{{item.label}}</view>
@@ -23,7 +79,26 @@
           <view class="val pick">{{item.value || '选择天气'}} ›</view>
         </picker>
       </view>
+      <view class="row" wx:elif="{{item.type === 'date'}}">
+        <switch class="sw" checked="{{item.enabled}}" color="#2b6cb0" data-key="{{item.key}}" bindchange="onToggle" />
+        <view class="label">{{item.label}}</view>
+        <input class="val date-input" value="{{item.value}}" disabled="{{dateMode === 'photo'}}" placeholder="点击输入" data-key="{{item.key}}" bindinput="onInput" />
+        <picker class="date-pick" mode="selector" range="{{dateModeOptions}}" value="{{dateModeIndex}}" bindchange="onDateMode">
+          <view class="val pick small">{{dateModeOptions[dateModeIndex]}} ›</view>
+        </picker>
+      </view>
+      <view class="row" wx:else>
+        <switch class="sw" checked="{{item.enabled}}" color="#2b6cb0" data-key="{{item.key}}" bindchange="onToggle" />
+        <view class="label">{{item.label}}</view>
+        <input class="val" value="{{item.value}}" placeholder="点击输入" data-key="{{item.key}}" bindinput="onInput" />
+      </view>
     </block>
+
+    <!-- 自定义栏：点击 + 增加一个自定义字段 -->
+    <view class="row custom-add">
+      <view class="label">自定义</view>
+      <view class="add-btn" bindtap="onAddCustom">＋</view>
+    </view>
   </view>
 
   <view class="actions" wx:if="{{src}}">

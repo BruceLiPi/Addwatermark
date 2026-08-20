@@ -1,5 +1,5 @@
 {
-  "description": "照片水印小程序",
+  "description": "照片加水印小程序",
   "packOptions": {
     "ignore": [],
     "include": []
@@ -33,7 +33,7 @@
   },
   "compileType": "miniprogram",
   "libVersion": "3.0.0",
-  "appid": "wxd5732d336b8aa5ca",
+  "appid": "wx805d70d1df48b11c",
   "projectname": "Addwatermark",
   "condition": {},
   "simulatorPluginLibVersion": {},

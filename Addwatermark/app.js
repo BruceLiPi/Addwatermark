@@ -2,7 +2,7 @@ App({
   globalData: {
     // 内置「施工记录」模板（字段顺序即信息卡渲染顺序）
     builtinTemplate: {
-      name: '施工记录',
+      name: '工程记录',
       fields: [
         { key: 'project', label: '项目名称', type: 'text', value: '', enabled: true },
         { key: 'location', label: '地点', type: 'location', value: '', enabled: true },
@@ -11,7 +11,12 @@ App({
         { key: 'date', label: '拍照日期', type: 'date', value: '', enabled: true },
         { key: 'weather', label: '天气', type: 'weather', value: '', enabled: true },
         { key: 'gps', label: '经纬度', type: 'gps', value: '', enabled: true }
-      ]
+      ],
+      cardStyle: 'engineering-blue',
+      cardOpacity: 90,
+      cardScale: 100,
+      cardX: 50,
+      cardY: 100
     },
     // 证件防盗水印预设语
     docPresets: [

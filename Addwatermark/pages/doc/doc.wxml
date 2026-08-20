@@ -4,7 +4,16 @@
       <view class="ph-icon">＋</view>
       <view>点击选择证件照片</view>
     </view>
-    <canvas wx:else type="2d" id="editCanvas" class="preview"></canvas>
+    <canvas
+      wx:else
+      type="2d"
+      id="editCanvas"
+      class="preview"
+      catchtouchstart="onTouchStart"
+      catchtouchmove="onTouchMove"
+      catchtouchend="onTouchEnd"
+      catchtouchcancel="onTouchEnd"
+    ></canvas>
   </view>
 
   <view class="card" wx:if="{{src}}">
@@ -28,6 +37,28 @@
       <text class="label">倾斜角度</text>
       <slider min="-60" max="0" value="{{angle}}" show-value bindchange="onAngle" />
     </view>
+
+    <!-- 防盗文字排列密度 -->
+    <view class="density-block">
+      <view class="row" style="border:none;padding:6rpx 0">
+        <view class="label">防盗文字排列密度</view>
+      </view>
+      <view class="slider-row">
+        <text class="label">横向间距</text>
+        <slider min="20" max="500" value="{{spacingX}}" show-value bindchange="onSpacingX" bindchanging="onSpacingX" />
+      </view>
+      <view class="slider-row">
+        <text class="label">纵向间距</text>
+        <slider min="20" max="500" value="{{spacingY}}" show-value bindchange="onSpacingY" bindchanging="onSpacingY" />
+      </view>
+    </view>
+
+    <!-- 位置自定义：每点一次 + 生成一个可拖动防盗文字 -->
+    <view class="custom-add-row">
+      <view class="label">位置自定义</view>
+      <view class="add-btn" bindtap="onAddManual">＋</view>
+    </view>
+    <view class="muted small-tip">每点击一次“+”在图上添加一个防盗文字，可单指拖动调整位置（已添加 {{manualTexts.length}} 个）</view>
 
     <view class="row" style="display:block">
       <view class="label" style="margin-bottom:10rpx">颜色</view>

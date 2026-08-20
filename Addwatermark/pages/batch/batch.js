@@ -17,6 +17,11 @@ Page({
     weatherOptions: ['晴', '阴', '雨', '雪', '多云', '雾'],
     weatherIndex: 0,
     cardTitle: '工程记录',
+    cardStyle: 'engineering-blue',
+    cardOpacity: 90,
+    cardScale: 100,
+    cardX: 50,
+    cardY: 100,
     // 状态
     processing: false,
     progress: { done: 0, total: 0 }
@@ -117,7 +122,7 @@ Page({
   },
 
   applyExifToFields(info) {
-    const fields = this.data.fields.map((f) => ({ label: f.label, value: f.value }));
+    const fields = this.data.fields.map((f) => ({ ...f }));
     if (info) {
       if (info.dateTimeOriginal) {
         const f = fields.find((x) => x.key === 'date');
@@ -146,8 +151,19 @@ Page({
       );
     } else {
       const info = await exif.parseExifFromFile(src);
-      const fields = this.applyExifToFields(info);
-      wm.drawTemplateCard(this.ctx, fields, this.cw, this.ch, this.data.cardTitle);
+      const fields = this.applyExifToFields(info).filter((f) => f.enabled !== false);
+      const company = this.data.fields.find((f) => f.key === 'company');
+      const logoText = company && company.value ? company.value.trim().charAt(0) : '';
+      wm.drawTemplateCard(this.ctx, {
+        fields: fields.map((f) => ({ label: f.label, value: f.value })),
+        title: this.data.cardTitle,
+        x: this.data.cardX / 100,
+        y: this.data.cardY / 100,
+        scale: this.data.cardScale / 100,
+        opacity: this.data.cardOpacity / 100,
+        style: this.data.cardStyle,
+        logoText
+      }, this.cw, this.ch);
     }
     return new Promise((resolve, reject) => {
       wx.canvasToTempFilePath({

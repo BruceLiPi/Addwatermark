@@ -5,7 +5,7 @@
     <view wx:for="{{templates}}" wx:key="name" class="tpl">
       <view class="tpl-info">
         <view class="tpl-name">{{item.name}}</view>
-        <view class="muted">{{item.fields.length}} 个字段</view>
+        <view class="muted">{{item.fields.length}} 个字段 · 样式 {{item._styleName}}</view>
       </view>
       <view class="tpl-ops">
         <view class="op" bindtap="useTemplate" data-index="{{index}}">使用</view>

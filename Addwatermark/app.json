@@ -8,7 +8,7 @@
     "pages/mine/mine"
   ],
   "window": {
-    "navigationBarTitleText": "照片水印",
+    "navigationBarTitleText": "照片加水印",
     "navigationBarBackgroundColor": "#2b6cb0",
     "navigationBarTextStyle": "white",
     "backgroundColor": "#f5f6f8"
